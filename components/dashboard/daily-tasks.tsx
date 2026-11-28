@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { dailyTasks } from "@/lib/mock-data";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle2, PlayCircle, FileText, HelpCircle, Sparkles } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { dailyTasks } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
+import { CheckCircle2, FileText, HelpCircle, PlayCircle, Sparkles } from "lucide-react";
+import Link from "next/link";
 
 const typeIcons: Record<string, React.ElementType> = {
   quiz: HelpCircle,
@@ -38,14 +38,14 @@ export function DailyTasks() {
             <Link
               key={task.id}
               href={`/assistant?q=${query}`}
-              className="group flex items-center gap-3 rounded-xl border border-border/50 bg-secondary/30 p-3 transition-all hover:border-primary/20 hover:bg-secondary/60"
+              className="group flex items-center gap-3 rounded-xl border border-border/50 bg-secondary/30 p-3 transition-all hover:border-primary/20 hover:bg-secondary/60 min-w-0"
             >
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
                 <Icon className="h-4 w-4 text-primary" />
               </div>
-              <div className="flex-1 overflow-hidden">
-                <p className="truncate text-sm font-medium text-foreground">{task.title}</p>
-                <p className="truncate text-xs text-muted-foreground">{task.course}</p>
+              <div className="flex-1 overflow-hidden min-w-0">
+                <p className="min-w-0 truncate text-sm font-medium text-foreground">{task.title}</p>
+                <p className="min-w-0 truncate text-xs text-muted-foreground">{task.course}</p>
               </div>
               <Badge variant="outline" className={cn("text-xs shrink-0", priorityStyles[task.priority])}>
                 {task.dueTime}
